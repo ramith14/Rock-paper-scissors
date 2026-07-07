@@ -1,0 +1,265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:cyan ;
+  min-height: 100vh;
+  color: #333;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #fff;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.score-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.score-card.win-flash {
+  transform: scale(1.05);
+  box-shadow: 0 8px 32px rgba(72, 187, 120, 0.5);
+}
+
+.score-label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a365d;
+}
+
+.score-card.player .score-value {
+  color: #3182ce;
+}
+
+.score-card.computer .score-value {
+  color: #e53e3e;
+}
+
+.score-divider {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.arena {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.choice-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.choice-box {
+  flex: 1;
+  text-align: center;
+  padding: 16px 8px;
+  border-radius: 12px;
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.choice-box.reveal {
+  border-color: #667eea;
+  background: #ebf4ff;
+}
+
+.choice-icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 6px;
+  transition: transform 0.3s ease;
+}
+
+.choice-box.reveal .choice-icon {
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.choice-name {
+  font-size: 0.8rem;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vs-badge {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.result-message {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2d3748;
+  min-height: 1.6em;
+  transition: color 0.3s ease;
+}
+
+.result-message.win {
+  color: #38a169;
+}
+
+.result-message.lose {
+  color: #e53e3e;
+}
+
+.result-message.draw {
+  color: #d69e2e;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.choice-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 8px;
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.choice-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  background: #ebf4ff;
+}
+
+.choice-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 2.2rem;
+}
+
+.btn-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.stats strong {
+  font-size: 1.1rem;
+}
+
+.reset-btn {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.7rem;
+  }
+
+  .choice-icon {
+    font-size: 2.2rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .choice-btn {
+    flex-direction: row;
+    justify-content: center;
+    padding: 14px;
+  }
+}

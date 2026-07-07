@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Rock Paper Scissors</h1>
+      <p>Player vs Computer — first to have fun wins!</p>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-card player">
+        <span class="score-label">You</span>
+        <span class="score-value" id="playerScore">0</span>
+      </div>
+      <div class="score-divider">VS</div>
+      <div class="score-card computer">
+        <span class="score-label">Computer</span>
+        <span class="score-value" id="computerScore">0</span>
+      </div>
+    </section>
+
+    <section class="arena">
+      <div class="choice-display">
+        <div class="choice-box" id="playerChoice">
+          <span class="choice-icon">❓</span>
+          <span class="choice-name">Your pick</span>
+        </div>
+        <div class="vs-badge">⚔️</div>
+        <div class="choice-box" id="computerChoice">
+          <span class="choice-icon">❓</span>
+          <span class="choice-name">Computer</span>
+        </div>
+      </div>
+
+      <p class="result-message" id="resultMessage">Choose your weapon!</p>
+    </section>
+
+    <section class="controls">
+      <button class="choice-btn" data-choice="rock" aria-label="Rock">
+        <span class="btn-icon">🪨</span>
+        <span class="btn-text">Rock</span>
+      </button>
+      <button class="choice-btn" data-choice="paper" aria-label="Paper">
+        <span class="btn-icon">📄</span>
+        <span class="btn-text">Paper</span>
+      </button>
+      <button class="choice-btn" data-choice="scissors" aria-label="Scissors">
+        <span class="btn-icon">✂️</span>
+        <span class="btn-text">Scissors</span>
+      </button>
+    </section>
+
+    <section class="stats">
+      <span>Rounds played: <strong id="roundsPlayed">0</strong></span>
+      <span>Draws: <strong id="drawsCount">0</strong></span>
+    </section>
+
+    <button class="reset-btn" id="resetBtn">Reset Scores</button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
